@@ -1,0 +1,7 @@
+cd 'C:\Users\afzal\.gemini\antigravity\scratch\precious-pharma'
+npm run server
+npm run dev
+
+
+Email: admin@precious.com
+Password: admin123

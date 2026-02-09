@@ -1,0 +1,55 @@
+/* CSSBackground.css */
+.perfume-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 100%);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: #d4af37;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 10px #d4af37, 0 0 20px #d4af37;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+        transform: translateY(100vh) scale(1);
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Generating random movements for organic feel */
+.particle:nth-child(odd) {
+    animation: floatUp 15s linear infinite;
+}
+
+.particle:nth-child(even) {
+    animation: floatUp 20s linear infinite;
+    background: #ffbf00;
+    /* Amber varaint */
+}
+
+/* Mobile optimization: fewer particles logic handled in JS, but CSS ensures smoothness */

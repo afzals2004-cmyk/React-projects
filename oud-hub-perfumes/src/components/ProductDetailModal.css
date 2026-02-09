@@ -1,0 +1,207 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2001;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: var(--color-black-soft);
+    border: 1px solid var(--color-gold);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    color: var(--color-gray);
+    z-index: 10;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.modal-image-container {
+    height: 100%;
+    min-height: 400px;
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-info {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-category {
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-title {
+    font-size: 2.5rem;
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.modal-price {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    margin-bottom: 1.5rem;
+}
+
+.modal-description {
+    color: var(--color-gray);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.modal-accords h4 {
+    color: var(--color-white);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.accords-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.accord-tag {
+    padding: 0.4rem 1rem;
+    background-color: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--color-gold-dark);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--color-gold-light);
+}
+
+.modal-add-btn {
+    width: 100%;
+    gap: 0.5rem;
+}
+
+/* Size Selector Styles - Premium Redesign */
+.size-selector-container {
+    margin-bottom: 2.5rem;
+}
+
+.size-selector-container h4 {
+    color: var(--color-gray);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+}
+
+.size-options {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.size-btn {
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-gray);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    min-width: 120px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+.size-btn:hover {
+    border-color: var(--color-gold);
+    color: var(--color-white);
+    background: rgba(212, 175, 55, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.size-btn.active {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.size-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 2px;
+    background-color: var(--color-gold);
+    box-shadow: 0 0 10px var(--color-gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-image-container {
+        height: 300px;
+        min-height: auto;
+    }
+
+    .modal-info {
+        padding: 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 2rem;
+    }
+}

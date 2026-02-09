@@ -1,0 +1,8 @@
+cd "c:\Users\afzal\OneDrive\Desktop\React projects\oud-hub-perfumes"
+
+npm run dev
+
+cd "C:\Users\afzal\OneDrive\Desktop\React projects\oud-hub-perfumes"
+
+node server/index.js
+

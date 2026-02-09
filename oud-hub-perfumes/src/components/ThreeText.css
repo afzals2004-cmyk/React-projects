@@ -1,0 +1,33 @@
+.three-text-wrapper {
+    perspective: 1000px;
+    display: inline-block;
+    padding: 1rem 0;
+}
+
+.three-text-content {
+    position: relative;
+    font-weight: 800;
+    color: var(--color-primary, #d4af37);
+    /* Fallback to gold */
+    text-transform: uppercase;
+    transform-style: preserve-3d;
+    text-shadow:
+        1px 1px 0px #b89628,
+        2px 2px 0px #9e8122,
+        3px 3px 0px #856c1c,
+        4px 4px 6px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .three-text-wrapper {
+        perspective: 500px;
+    }
+
+    .three-text-content {
+        text-shadow:
+            1px 1px 0px #b89628,
+            2px 2px 3px rgba(0, 0, 0, 0.3);
+    }
+}

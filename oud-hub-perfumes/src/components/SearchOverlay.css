@@ -1,0 +1,121 @@
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(8, 8, 8, 0.98);
+    /* Slightly darker/solid for perf */
+    z-index: 2000;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    will-change: opacity;
+    /* Optimized hint */
+}
+
+.search-header {
+    padding: 2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-glass-border);
+    flex-shrink: 0;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-right: 2rem;
+}
+
+.search-icon-large {
+    color: var(--color-gold);
+}
+
+.search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--color-white);
+    outline: none;
+    caret-color: var(--color-gold);
+    /* Premium touch */
+}
+
+.search-input::placeholder {
+    color: var(--color-white-dim);
+    opacity: 0.3;
+}
+
+.close-search-btn {
+    background: none;
+    color: var(--color-white-dim);
+    transition: all 0.2s ease;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-search-btn:hover {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.search-results {
+    padding: 2rem 0;
+    flex: 1;
+    /* Removed grid layout properties */
+}
+
+/* Suggestions */
+.search-suggestions h3 {
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.tags {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.tags button {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-glass-border);
+    color: var(--color-white-dim);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    /* Cleaner look */
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.tags button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-gold);
+    border-color: var(--color-gold-dim);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .search-input {
+        font-size: 1.5rem;
+    }
+
+    .search-header {
+        padding: 1.5rem 0;
+    }
+}
